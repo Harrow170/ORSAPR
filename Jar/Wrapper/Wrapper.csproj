@@ -1,0 +1,23 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <KompasInteropDir Condition="'$(KompasInteropDir)' == ''">$(MSBuildProjectDirectory)/../SDK</KompasInteropDir>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../Core/Core.csproj" />
+    <Reference Include="Interop.Kompas6API5">
+      <HintPath>$(KompasInteropDir)/Interop.Kompas6API5.dll</HintPath>
+      <EmbedInteropTypes>true</EmbedInteropTypes>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="Interop.Kompas6Constants3D">
+      <HintPath>$(KompasInteropDir)/Interop.Kompas6Constants3D.dll</HintPath>
+      <EmbedInteropTypes>true</EmbedInteropTypes>
+      <Private>false</Private>
+    </Reference>
+  </ItemGroup>
+  <Target Name="CheckKompasSdk" BeforeTargets="ResolveAssemblyReferences"
+          Condition="!Exists('$(KompasInteropDir)/Interop.Kompas6API5.dll') or !Exists('$(KompasInteropDir)/Interop.Kompas6Constants3D.dll')">
+    <Error Text="Скопируйте Interop.Kompas6API5.dll и Interop.Kompas6Constants3D.dll из SDK КОМПАС в папку SDK рядом с JarPlugin.sln или задайте KompasInteropDir." />
+  </Target>
+</Project>
