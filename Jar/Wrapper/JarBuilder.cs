@@ -4,7 +4,6 @@ namespace Jar.Wrapper;
 
 public sealed class JarBuilder
 {
-    // One session per build. All COM calls execute on the caller's STA thread.
     public void Build(JarParameters p)
     {
         var errors = p.Validate();

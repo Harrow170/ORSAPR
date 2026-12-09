@@ -113,7 +113,7 @@ internal sealed class Kompas3DWrapper
         Check(spiral.SetLocation(0, 0), "Ось спирали");
         spiral.buildDir = true;
         spiral.turnDir = false;
-        spiral.buildMode = 0; // Pitch and number of turns, including partial turns.
+        spiral.buildMode = 0; // Шаг спирали и ыитки спирали, учитывая неполные витки.
         spiral.diamType = 0;
         spiral.diam = diameter;
         spiral.step = pitch;
@@ -124,7 +124,6 @@ internal sealed class Kompas3DWrapper
         var curve = (ksCurve3D)spiral.GetCurve3D();
         Check(curve.GetPoint(curve.GetParamMin(), out double x, out double y, out double startZ),
             "Начало траектории");
-        // Use the actual starting meridian and the sketch's local coordinate system.
         bool alongX = Math.Abs(x) >= Math.Abs(y);
         double lateral = alongX ? y : x;
         if (Math.Abs(lateral) > 0.0001)

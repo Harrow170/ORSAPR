@@ -17,7 +17,7 @@ public sealed record JarParameters(double BodyDiameter = 70, double BodyHeight =
     public double MinThreadRunout => ThreadPitch / 2;
     public double MaxThreadRunout => ThreadPitch;
 
-    // NaN marks an incomplete or unrecognised field while the user is typing.
+    // NaN означает незавершенное или пустое значение в поле пока печатает пользователь.
     public static double ReadNumber(string text) =>
         double.TryParse(text.Replace(',', '.'), NumberStyles.Float, CultureInfo.InvariantCulture,
             out var value) && double.IsFinite(value) ? value : double.NaN;
