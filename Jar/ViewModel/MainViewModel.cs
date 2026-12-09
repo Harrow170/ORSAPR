@@ -45,9 +45,35 @@ public sealed class MainViewModel : INotifyPropertyChanged, INotifyDataErrorInfo
     public bool IsBusy { get; private set; }
     public bool CanEdit => !IsBusy;
     public string StatusMessage { get; private set; } = "";
-    public string ValidationSummary => HasErrors
-        ? string.Join(Environment.NewLine, _errors.Values.Distinct())
-        : "Все параметры заданы корректно.";
+    private bool HeightsConflict =>
+        _parameters.BodyHeight is >= 60 and <= 80 &&
+        _errors.ContainsKey("H1") && _errors.ContainsKey("h1");
+
+    public string ValidationTitle => HeightsConflict
+        ? "Нарушена зависимость H1 и h1."
+        : HasErrors ? "Проверьте введённые параметры." : "Все параметры заданы корректно.";
+
+    public string ValidationSummary
+    {
+        get
+        {
+            if (!HasErrors) return string.Empty;
+            if (!HeightsConflict) return string.Join(Environment.NewLine, _errors.Values.Distinct());
+
+            bool tooTall = _parameters.NeckHeight > _parameters.MaxNeckHeight;
+            string changeNeck = tooTall
+                ? $"Уменьшите h1 до {Format(_parameters.MaxNeckHeight)} мм"
+                : $"Увеличьте h1 до {Format(_parameters.MinNeckHeight)} мм";
+            string changeBody = tooTall
+                ? $" или H1 ≥ {Format(_parameters.MinBodyHeight)} мм"
+                : $" или H1 ≤ {Format(_parameters.MaxBodyHeight)} мм";
+            string hint = changeNeck + (_parameters.MinBodyHeight <= _parameters.MaxBodyHeight
+                ? changeBody : string.Empty) + ".";
+            var otherErrors = _errors.Where(e => e.Key != "H1" && e.Key != "h1")
+                .Select(e => e.Value).Distinct();
+            return string.Join(Environment.NewLine, otherErrors.Prepend(hint));
+        }
+    }
     public ICommand BuildCommand => _build;
     public ICommand ResetCommand => _reset;
     public string BodyHeightRangeText => Range(_parameters.MinBodyHeight, _parameters.MaxBodyHeight);
@@ -57,7 +83,9 @@ public sealed class MainViewModel : INotifyPropertyChanged, INotifyDataErrorInfo
     public string BodyWallThicknessText => Size(_parameters.BodyWallThickness);
     public string NeckWallThicknessText => Size(_parameters.NeckWallThickness);
     public string BottomThicknessText => Size(_parameters.BottomThickness);
-    public string ThreadTurnsText => HasErrors ? "—" : Format(_parameters.ThreadTurns);
+    public string ThreadTurnsText => double.IsFinite(_parameters.ThreadTurns) &&
+        _parameters.ThreadTurns > 0 && !_errors.ContainsKey("P") && !_errors.ContainsKey("c")
+        ? Format(_parameters.ThreadTurns) : "—";
 
     private static string Format(double value) => value.ToString("0.######", Russian);
     private string Size(double value) => _errors.ContainsKey("D1") ? "—" : Format(value) + " мм";
@@ -98,7 +126,9 @@ public sealed class MainViewModel : INotifyPropertyChanged, INotifyDataErrorInfo
         double Read(string key) => JarParameters.ReadNumber(_input[key]);
         _parameters = new(Read("D1"), Read("H1"), Read("h1"), Read("P"), Read("c"));
         _errors = _parameters.Validate();
-        StatusMessage = HasErrors ? "Исправьте выделенные поля." : "Готово к построению.";
+        StatusMessage = HeightsConflict && _errors.Count == 2
+            ? "ошибка, проверьте высоту корпуса и горлышка."
+            : HasErrors ? "ошибка, проверьте выделенные поля." : "параметры заданы корректно.";
         foreach (var field in Fields.Keys)
             ErrorsChanged?.Invoke(this, new DataErrorsChangedEventArgs(field));
         Refresh();

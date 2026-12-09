@@ -22,6 +22,9 @@ public class MainViewModelTests
         Assert.False(vm.BuildCommand.CanExecute(null));
         Assert.NotEmpty(vm.GetErrors(nameof(vm.BodyHeightText)));
         Assert.NotEmpty(vm.GetErrors(nameof(vm.NeckHeightText)));
+        Assert.Equal("7,5", vm.ThreadTurnsText);
+        Assert.Equal("Нарушена зависимость H1 и h1.", vm.ValidationTitle);
+        Assert.Equal("Уменьшите h1 до 18 мм или H1 ≥ 76 мм.", vm.ValidationSummary);
         Assert.Equal("76–80 мм", vm.BodyHeightRangeText);
         Assert.Equal("9–18 мм", vm.NeckHeightRangeText);
     }

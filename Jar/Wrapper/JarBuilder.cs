@@ -4,6 +4,7 @@ namespace Jar.Wrapper;
 
 public sealed class JarBuilder
 {
+    // Для каждого построения создаётся отдельный сеанс. Все вызовы COM выполняются в вызывающем STA-потоке.
     public void Build(JarParameters p)
     {
         var errors = p.Validate();
