@@ -159,6 +159,13 @@
                     </Style>
                   </TextBlock.Style>
                 </TextBlock>
+                <CheckBox Content="Добавить рёбра жёсткости" Margin="0,8,0,4"
+                          IsChecked="{Binding RibsEnabled}"/>
+                <DockPanel>
+                  <TextBlock Text="Количество рёбер" VerticalAlignment="Center" Margin="0,0,8,0"/>
+                  <ComboBox ItemsSource="{Binding RibOptions}" SelectedItem="{Binding RibCount}"
+                            IsEnabled="{Binding CanSelectRibs}"/>
+                </DockPanel>
               </StackPanel>
               <Border CornerRadius="3" Padding="8" Margin="0,8,0,0">
                 <Border.Style>
@@ -218,6 +225,10 @@
             <DockPanel Background="#F1F4F6" LastChildFill="True">
               <TextBlock DockPanel.Dock="Right" Margin="8,3" Text="{Binding ThreadTurnsText}"/>
               <TextBlock Margin="8,3" Text="Количество витков g1"/>
+            </DockPanel>
+            <DockPanel Background="Transparent" LastChildFill="True">
+              <TextBlock DockPanel.Dock="Right" Margin="8,3" Text="{Binding CapacityText}"/>
+              <TextBlock Margin="8,3" Text="Вместимость банки"/>
             </DockPanel>
           </StackPanel>
         </Border>

@@ -1,0 +1,11 @@
+{
+  "solution": {
+    "path": "JarPlugin.sln",
+    "projects": [
+      "Core\\Core.csproj",
+      "Core.Tests\\Core.Tests.csproj",
+      "ViewModel\\ViewModel.csproj",
+      "ViewModel.Tests\\ViewModel.Tests.csproj"
+    ]
+  }
+}

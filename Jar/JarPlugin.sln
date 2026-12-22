@@ -15,6 +15,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Wrapper", "Wrapper\Wrapper.
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ViewModel.Tests", "ViewModel.Tests\ViewModel.Tests.csproj", "{0B8C64A7-8FC5-4617-B2A0-08BB6787AFCF}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "StressTesting", "StressTesting\StressTesting.csproj", "{A3155133-A15B-4109-99E6-4B645EFD4E67}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -24,6 +26,10 @@ Global
 		HideSolutionNode = FALSE
 	EndGlobalSection
 	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{A3155133-A15B-4109-99E6-4B645EFD4E67}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{A3155133-A15B-4109-99E6-4B645EFD4E67}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{A3155133-A15B-4109-99E6-4B645EFD4E67}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{A3155133-A15B-4109-99E6-4B645EFD4E67}.Release|Any CPU.Build.0 = Release|Any CPU
 		{016391F5-160A-4FDC-9877-02F29E7A9A63}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
 		{016391F5-160A-4FDC-9877-02F29E7A9A63}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{016391F5-160A-4FDC-9877-02F29E7A9A63}.Release|Any CPU.ActiveCfg = Release|Any CPU

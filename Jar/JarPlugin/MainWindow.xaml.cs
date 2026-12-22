@@ -1,24 +1,29 @@
-using System.ComponentModel;
-using System.Windows;
-using Jar.ViewModel;
-
-namespace Jar.Plugin;
-
-public partial class MainWindow : Window
+namespace Jar.Plugin
 {
-    private readonly MainViewModel _model = new();
+    using System.ComponentModel;
+    using System.Windows;
+    using Jar.ViewModel;
+    using Jar.Wrapper;
 
-    public MainWindow()
+    public partial class MainWindow : Window
     {
-        InitializeComponent();
-        DataContext = _model;
-        _model.BuildFailed += message => MessageBox.Show(this, message, "Ошибка построения",
-            MessageBoxButton.OK, MessageBoxImage.Error);
-    }
+        private readonly MainViewModel _model = new(new JarBuilder());
 
-    protected override void OnClosing(CancelEventArgs e)
-    {
-        base.OnClosing(e);
-        if (_model.IsBusy) e.Cancel = true;
+        public MainWindow()
+        {
+            InitializeComponent();
+            DataContext = _model;
+            _model.BuildFailed += message => MessageBox.Show(this, message, "Ошибка построения",
+                MessageBoxButton.OK, MessageBoxImage.Error);
+        }
+
+        protected override void OnClosing(CancelEventArgs e)
+        {
+            base.OnClosing(e);
+            if (_model.IsBusy)
+            {
+                e.Cancel = true;
+            }
+        }
     }
 }

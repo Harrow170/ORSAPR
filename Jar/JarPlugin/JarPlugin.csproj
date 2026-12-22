@@ -9,6 +9,7 @@
   </PropertyGroup>
   <ItemGroup>
     <ProjectReference Include="../ViewModel/ViewModel.csproj" />
+    <ProjectReference Include="../Wrapper/Wrapper.csproj" />
     <Resource Include="Assets/JarScheme.png" />
   </ItemGroup>
 </Project>

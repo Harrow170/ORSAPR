@@ -11,3 +11,9 @@ dotnet_sort_system_directives_first = true
 dotnet_diagnostic.IDE0055.severity = warning
 dotnet_diagnostic.CA2200.severity = warning
 dotnet_diagnostic.CA2012.severity = warning
+
+csharp_style_namespace_declarations = block_scoped:warning
+csharp_using_directive_placement = inside_namespace:warning
+
+max_line_length = 78
+trim_trailing_whitespace = true
