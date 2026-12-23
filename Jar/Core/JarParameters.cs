@@ -3,8 +3,13 @@ namespace Jar.Core
     using System.Globalization;
 
     /// <summary>Набор исходных и расчётных размеров банки.</summary>
-    public sealed record JarParameters(double BodyDiameter = 70, double BodyHeight = 72,
-        double NeckHeight = 12, double ThreadPitch = 2, double ThreadRunout = 1.5, int RibCount = 0)
+    public sealed record JarParameters(
+        double BodyDiameter = 70,
+        double BodyHeight = 72,
+        double NeckHeight = 12,
+        double ThreadPitch = 2,
+        double ThreadRunout = 1.5,
+        int RibCount = 0)
     {
         public double NeckDiameter => 0.97 * BodyDiameter;
         public double BodyWallThickness => 0.05 * BodyDiameter;
@@ -40,8 +45,14 @@ namespace Jar.Core
         // При вводе NaN обозначает незавершённое или нераспознанное числовое значение.
         /// <summary>Преобразует введённый текст в конечное число.</summary>
         public static double ReadNumber(string text) =>
-            double.TryParse(text.Replace(',', '.'), NumberStyles.Float, CultureInfo.InvariantCulture,
-                out var value) && double.IsFinite(value) ? value : double.NaN;
+            double.TryParse(
+                text.Replace(',', '.'),
+                NumberStyles.Float,
+                CultureInfo.InvariantCulture,
+                out var value) &&
+            double.IsFinite(value)
+            ? value
+            : double.NaN;
 
         /// <summary>Проверяет размеры и возвращает ошибки по параметрам.</summary>
         public Dictionary<ParameterKey, string> Validate()
@@ -61,7 +72,12 @@ namespace Jar.Core
             }
 
             Check(ParameterKey.BodyDiameter, BodyDiameter, 60, 80, "D1 должен быть от 60 до 80 мм.");
-            bool validBody = Check(ParameterKey.BodyHeight, BodyHeight, 60, 80, "H1 должна быть от 60 до 80 мм.");
+            bool validBody = Check(
+                ParameterKey.BodyHeight,
+                BodyHeight,
+                60,
+                80,
+                "H1 должна быть от 60 до 80 мм.");
             Check(ParameterKey.NeckHeight, NeckHeight, 7.5, 20, "Для h1 вне 7,5–20 мм нет допустимой высоты корпуса.");
             bool validPitch = Check(ParameterKey.ThreadPitch, ThreadPitch, 1, 3, "P должен быть от 1 до 3 мм.");
             bool validRunout = Check(ParameterKey.ThreadRunout, ThreadRunout, 0.5, 3, "Для c вне 0,5–3 мм нет допустимого шага.");

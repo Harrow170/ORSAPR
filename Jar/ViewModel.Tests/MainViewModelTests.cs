@@ -33,7 +33,10 @@ namespace Jar.Tests
         [Test]
         public void ChangingBodyHeightPreservesNeckInputAndClearsErrors()
         {
-            var vm = new MainViewModel(new MockBuilder()) { NeckHeightText = "19", BodyHeightText = "76" };
+            var vm = new MainViewModel(new MockBuilder())
+            {
+                NeckHeightText = "19", BodyHeightText = "76"
+            };
             Assert.That(vm.NeckHeightText, Is.EqualTo("19"));
             Assert.That(vm.BuildCommand.CanExecute(null), Is.True);
             Assert.That(vm.GetErrors(null), Is.Empty);

@@ -7,10 +7,13 @@ namespace Jar.ViewModel
     using Jar.Core;
 
     /// <summary>Модель представления окна построения банки.</summary>
-    public sealed class MainViewModel : INotifyPropertyChanged, INotifyDataErrorInfo
+    public sealed class MainViewModel : INotifyPropertyChanged,
+        INotifyDataErrorInfo
     {
-        private static readonly CultureInfo _russian = CultureInfo.GetCultureInfo("ru-RU");
-        private static readonly Dictionary<string, ParameterKey> _fields = new()
+        private static readonly CultureInfo _russian =
+            CultureInfo.GetCultureInfo("ru-RU");
+        private static readonly Dictionary<string,
+            ParameterKey> _fields = new()
         {
             [nameof(BodyDiameterText)] = ParameterKey.BodyDiameter,
             [nameof(BodyHeightText)] = ParameterKey.BodyHeight,
@@ -32,8 +35,10 @@ namespace Jar.ViewModel
         /// <summary>Создаёт модель представления с заданным построителем.</summary>
         public MainViewModel(IJarBuilder builder)
         {
-            _builder = builder ?? throw new ArgumentNullException(nameof(builder));
-            _build = new(async () => await BuildModel(), () => !IsBusy && !HasErrors);
+            _builder = builder ??
+                throw new ArgumentNullException(nameof(builder));
+            _build = new(async () =>
+            await BuildModel(), () => !IsBusy && !HasErrors);
             _reset = new(ResetParameters, () => !IsBusy);
             ResetParameters();
         }
@@ -108,11 +113,13 @@ namespace Jar.ViewModel
         public string StatusMessage { get; private set; } = "";
         private bool HeightsConflict =>
             _parameters.BodyHeight is >= 60 and <= 80 &&
-            _errors.ContainsKey(ParameterKey.BodyHeight) && _errors.ContainsKey(ParameterKey.NeckHeight);
+            _errors.ContainsKey(ParameterKey.BodyHeight) &&
+            _errors.ContainsKey(ParameterKey.NeckHeight);
 
         public string ValidationTitle => HeightsConflict
             ? "Нарушена зависимость H1 и h1."
-            : HasErrors ? "Проверьте введённые параметры." : "Все параметры заданы корректно.";
+            : HasErrors ? "Проверьте введённые параметры." :
+            "Все параметры заданы корректно.";
 
         public string ValidationSummary
         {
@@ -124,7 +131,8 @@ namespace Jar.ViewModel
                 }
                 if (!HeightsConflict)
                 {
-                    return string.Join(Environment.NewLine, _errors.Values.Distinct());
+                    return string.Join(Environment.NewLine,
+                        _errors.Values.Distinct());
                 }
 
                 bool tooTall = _parameters.NeckHeight > _parameters.MaxNeckHeight;
@@ -134,28 +142,38 @@ namespace Jar.ViewModel
                 string changeBody = tooTall
                     ? $" или H1 ≥ {Format(_parameters.MinBodyHeight)} мм"
                     : $" или H1 ≤ {Format(_parameters.MaxBodyHeight)} мм";
-                string hint = changeNeck + (_parameters.MinBodyHeight <= _parameters.MaxBodyHeight
+                string hint = changeNeck +
+                    (_parameters.MinBodyHeight <= _parameters.MaxBodyHeight
                     ? changeBody : string.Empty) + ".";
-                var otherErrors = _errors.Where(e => e.Key != ParameterKey.BodyHeight && e.Key != ParameterKey.NeckHeight)
+                var otherErrors = _errors.Where(e => e.Key !=
+                ParameterKey.BodyHeight && e.Key != ParameterKey.NeckHeight)
                     .Select(e => e.Value).Distinct();
                 return string.Join(Environment.NewLine, otherErrors.Prepend(hint));
             }
         }
         public ICommand BuildCommand => _build;
         public ICommand ResetCommand => _reset;
-        public string BodyHeightRangeText => Range(_parameters.MinBodyHeight, _parameters.MaxBodyHeight);
-        public string NeckHeightRangeText => Range(_parameters.MinNeckHeight, _parameters.MaxNeckHeight);
-        public string ThreadRunoutRangeText => Range(_parameters.MinThreadRunout, _parameters.MaxThreadRunout);
+        public string BodyHeightRangeText =>
+            Range(_parameters.MinBodyHeight, _parameters.MaxBodyHeight);
+        public string NeckHeightRangeText =>
+            Range(_parameters.MinNeckHeight, _parameters.MaxNeckHeight);
+        public string ThreadRunoutRangeText =>
+            Range(_parameters.MinThreadRunout, _parameters.MaxThreadRunout);
         public string NeckDiameterText => Size(_parameters.NeckDiameter);
         public string BodyWallThicknessText => Size(_parameters.BodyWallThickness);
         public string NeckWallThicknessText => Size(_parameters.NeckWallThickness);
         public string BottomThicknessText => Size(_parameters.BottomThickness);
         public string ThreadTurnsText => double.IsFinite(_parameters.ThreadTurns) &&
-            _parameters.ThreadTurns > 0 && !_errors.ContainsKey(ParameterKey.ThreadPitch) && !_errors.ContainsKey(ParameterKey.ThreadRunout)
+            _parameters.ThreadTurns > 0 &&
+            !_errors.ContainsKey(ParameterKey.ThreadPitch) &&
+            !_errors.ContainsKey(ParameterKey.ThreadRunout)
             ? Format(_parameters.ThreadTurns) : "—";
 
-        private static string Format(double value) => value.ToString("0.######", _russian);
-        private string Size(double value) => _errors.ContainsKey(ParameterKey.BodyDiameter) ? "—" : Format(value) + " мм";
+        private static string Format(double value) =>
+            value.ToString("0.######", _russian);
+        private string Size(double value) =>
+            _errors.ContainsKey(ParameterKey.BodyDiameter) ?
+            "—" : Format(value) + " мм";
         private static string Range(double min, double max)
         {
             if (!double.IsFinite(min) || !double.IsFinite(max))
@@ -172,7 +190,8 @@ namespace Jar.ViewModel
             {
                 return _errors.Values.Distinct().ToArray();
             }
-            if (_fields.TryGetValue(propertyName, out var key) && _errors.TryGetValue(key, out var error))
+            if (_fields.TryGetValue(propertyName, out var key) &&
+                _errors.TryGetValue(key, out var error))
             {
                 return new[] { error };
             }

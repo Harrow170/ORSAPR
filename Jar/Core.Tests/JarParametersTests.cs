@@ -47,10 +47,26 @@ namespace Jar.Tests
         [TestCase(70, 72, 12, 2, 2.1, ParameterKey.ThreadRunout)]
         [TestCase(70, 72, 12, 2, 0.4, ParameterKey.ThreadRunout)]
         [TestCase(70, 72, 12, 2, 3.1, ParameterKey.ThreadRunout)]
-        [TestCase(double.NaN, 72, 19, 2, 0.9, ParameterKey.BodyDiameter, ParameterKey.BodyHeight, ParameterKey.NeckHeight, ParameterKey.ThreadRunout)]
+        [TestCase(
+            double.NaN,
+            72,
+            19,
+            2,
+            0.9,
+            ParameterKey.BodyDiameter,
+            ParameterKey.BodyHeight,
+            ParameterKey.NeckHeight,
+            ParameterKey.ThreadRunout)]
         [TestCase(70, double.NaN, 12, 2, 1.5, ParameterKey.BodyHeight)]
         [TestCase(70, 72, double.NaN, 2, 1.5, ParameterKey.NeckHeight)]
-        [TestCase(70, 72, 12, double.PositiveInfinity, double.NaN, ParameterKey.ThreadPitch, ParameterKey.ThreadRunout)]
+        [TestCase(
+            70,
+            72,
+            12,
+            double.PositiveInfinity,
+            double.NaN,
+            ParameterKey.ThreadPitch,
+            ParameterKey.ThreadRunout)]
         public void ReportsAllRelevantFields(double d, double h, double neck, double pitch,
             double c, params ParameterKey[] fields)
         {
