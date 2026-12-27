@@ -8,7 +8,10 @@ namespace StressTesting
     internal static class SystemMetrics
     {
         /// <summary>Число байтов в одном двоичном гигабайте.</summary>
-        private const decimal BytesPerGigabyte = 1024m * 1024 * 1024;
+        private const decimal BytesPerGibibyte = 1024m * 1024 * 1024;
+
+        /// <summary>Перевод доли в проценты.</summary>
+        private const decimal PercentScale = 100m;
 
         /// <summary>Измеряет суммарное время по процессорам.</summary>
         /// <returns>Простой и общее время в единицах FILETIME.</returns>
@@ -36,11 +39,11 @@ namespace StressTesting
         {
             long total = end.Total - start.Total;
             long idle = end.Idle - start.Idle;
-            return total > 0 ? 100m * (total - idle) / total : null;
+            return total > 0 ? PercentScale * (total - idle) / total : null;
         }
 
         /// <summary>Читает объём занятой физической памяти всей ОС.</summary>
-        /// <returns>Занятая память в ГБ.</returns>
+        /// <returns>Занятая память в ГиБ.</returns>
         internal static decimal ReadUsedMemory()
         {
             var status = new MemoryStatus
@@ -53,7 +56,7 @@ namespace StressTesting
                 throw new Win32Exception(Marshal.GetLastWin32Error());
             }
 
-            return (status.Total - status.Available) / BytesPerGigabyte;
+            return (status.Total - status.Available) / BytesPerGibibyte;
         }
 
         /// <summary>Считывает три 64-разрядных значения FILETIME.</summary>

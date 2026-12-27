@@ -1,10 +1,14 @@
 root = true
 
-[*.cs]
+[*.{cs,xaml}]
 indent_style = space
 indent_size = 4
 charset = utf-8
 insert_final_newline = true
+max_line_length = 78
+trim_trailing_whitespace = true
+
+[*.cs]
 csharp_new_line_before_open_brace = all
 csharp_prefer_braces = true:warning
 dotnet_sort_system_directives_first = true
@@ -15,5 +19,27 @@ dotnet_diagnostic.CA2012.severity = warning
 csharp_style_namespace_declarations = block_scoped:warning
 csharp_using_directive_placement = inside_namespace:warning
 
-max_line_length = 78
-trim_trailing_whitespace = true
+# В проекте закрытые поля имеют префикс _, квалификатор this необязателен.
+dotnet_diagnostic.SA1309.severity = none
+dotnet_diagnostic.SA1101.severity = none
+# Приложение В не требует заголовка copyright в каждом файле.
+dotnet_diagnostic.SA1633.severity = none
+# Комментарии проекта пишутся по-русски, без английских вводных фраз.
+dotnet_diagnostic.SA1623.severity = none
+dotnet_diagnostic.SA1642.severity = none
+
+# Соглашения по именованию закрытых полей и констант.
+dotnet_naming_rule.constants.symbols = constants
+dotnet_naming_rule.constants.style = pascal
+dotnet_naming_rule.constants.severity = warning
+dotnet_naming_symbols.constants.applicable_kinds = field
+dotnet_naming_symbols.constants.required_modifiers = const
+dotnet_naming_style.pascal.capitalization = pascal_case
+
+dotnet_naming_rule.private_fields.symbols = private_fields
+dotnet_naming_rule.private_fields.style = underscore
+dotnet_naming_rule.private_fields.severity = warning
+dotnet_naming_symbols.private_fields.applicable_kinds = field
+dotnet_naming_symbols.private_fields.applicable_accessibilities = private
+dotnet_naming_style.underscore.required_prefix = _
+dotnet_naming_style.underscore.capitalization = camel_case
