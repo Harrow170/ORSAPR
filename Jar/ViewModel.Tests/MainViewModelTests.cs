@@ -4,6 +4,7 @@ namespace Jar.Tests
     using Jar.ViewModel;
     using NUnit.Framework;
 
+    //TODO: В модульных тестах не надо ставить XML комментарии, т.к. его части отдельно не вызываются, комментарии ставятся только к общим вызываемым частям (константам, например). Для самих тестов достаточно TestName.
     /// <summary>Проверки полей формы и команд построения и сброса.</summary>
     [TestFixture]
     public sealed class MainViewModelTests

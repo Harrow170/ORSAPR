@@ -3,7 +3,7 @@ namespace Jar.Wrapper
     using System.Runtime.InteropServices;
     using Kompas6API5;
     using Kompas6Constants3D;
-
+    //TODO: RSDN
     /// <summary>Операции API 5 с документом одной банки.</summary>
     internal sealed class Kompas3DWrapper
     {

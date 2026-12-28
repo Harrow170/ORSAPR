@@ -3,6 +3,7 @@ namespace Jar.Tests
     using Jar.Core;
     using NUnit.Framework;
 
+    //TODO: В модульных тестах не надо ставить XML комментарии, т.к. его части отдельно не вызываются, комментарии ставятся только к общим вызываемым частям (константам, например). Для самих тестов достаточно TestName.
     /// <summary>Проверки геометрии и ограничений параметров банки.</summary>
     [TestFixture]
     public sealed class JarParametersTests
